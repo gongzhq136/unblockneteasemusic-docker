@@ -2,8 +2,9 @@
 FROM --platform=$BUILDPLATFORM node:lts-alpine AS builder
 
 WORKDIR /src
+RUN npm install -g corepack --no-audit --no-fund && corepack enable
 COPY upstream/package.json upstream/yarn.lock ./
-RUN npm install -g yarn --no-audit --no-fund && yarn install --frozen-lockfile --ignore-scripts
+RUN yarn install --immutable
 
 COPY upstream/ ./
 RUN yarn build
