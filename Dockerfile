@@ -3,7 +3,7 @@ FROM --platform=$BUILDPLATFORM node:lts-alpine AS builder
 
 WORKDIR /src
 COPY upstream/package.json upstream/yarn.lock ./
-RUN yarn install --frozen-lockfile --ignore-scripts
+RUN npm install -g yarn --no-audit --no-fund && yarn install --frozen-lockfile --ignore-scripts
 
 COPY upstream/ ./
 RUN yarn build
