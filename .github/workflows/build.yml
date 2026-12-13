@@ -9,6 +9,8 @@ on:
     paths:
       - 'Dockerfile'
       - '.github/workflows/build.yml'
+      - 'providers/**'
+      - 'scripts/**'
   workflow_dispatch:
     inputs:
       tag:
@@ -72,6 +74,10 @@ jobs:
         run: |
           git clone --depth 1 --branch "${{ steps.meta.outputs.tag }}" \
             "https://github.com/${UPSTREAM_REPO}.git" upstream
+
+      - name: Inject custom providers
+        if: steps.meta.outputs.skip != 'true'
+        run: node scripts/inject-providers.js
 
       - name: Set up QEMU
         if: steps.meta.outputs.skip != 'true'
